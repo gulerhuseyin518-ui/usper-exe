@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Zip ac
-        run: unzip -q proje.zip -d proje
+        run: unzip -q proje.zipd1.zip -d proje
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
