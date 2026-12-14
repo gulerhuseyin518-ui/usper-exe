@@ -7,8 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Zip ac
-        run: unzip -q proje.zipd1.zip -d proje
+        run: |
+          f=$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -m1 '\.zip$')
+          echo "Kullanilan zip: $f"
+          unzip -q "$f" -d proje
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
